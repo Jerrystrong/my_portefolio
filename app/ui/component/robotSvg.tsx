@@ -1,9 +1,9 @@
-import { motion } from 'motion/react';
+import { motion, type MotionStyle } from 'motion/react';
 import React from 'react';
 interface RobotSvgProps {
   className?: string;
-  ref?: React.RefObject<HTMLDivElement | null>;
-  style?: React.CSSProperties;
+  ref?: React.Ref<HTMLDivElement>;
+  style?: MotionStyle;
   width?: number;
   height?: number;
 }
