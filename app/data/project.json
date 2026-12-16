@@ -1,0 +1,45 @@
+
+[
+  {
+    "name": "Vilo",
+    "description": "Vilo is a mobile application designed to help users discover local experiences by exploring nearby establishments such as restaurants, bars, hotels, cafés, and other places of interest. Its goal is to encourage people to enjoy real-world experiences while making local services more accessible, including the ability to bring selected services directly to their doorstep.",
+    "stack": [
+      "React Native",
+      "AdonisJS",
+      "Firebase Cloud Messaging",
+      "MySQL",
+      "Figma"
+    ],
+    "image": "/images/vilo.png",
+    "color": "#C0BFBB",
+    "state": "dev"
+  },
+  {
+    "name": "My Portfolio",
+    "description": "A personal portfolio showcasing my projects, technical skills, and experience as a software engineer. Designed with a focus on modern interfaces, smooth animations, and an intuitive user experience.",
+    "stack": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Motion",
+      "Figma"
+    ],
+    "image": "/images/portfolio.png",
+    "color": "#C0BFBB",
+    "state": "prod"
+  },
+  {
+    "name": "Zestock",
+    "description": "A personal portfolio showcasing my projects, technical skills, and experience as a software engineer. Designed with a focus on modern interfaces, smooth animations, and an intuitive user experience.",
+    "stack": [
+      "Vue",
+      "electro.js",
+      "Tailwind CSS",
+      "Capacitor",
+      "Ai agents"
+    ],
+    "image": "/images/zestockapp.png",
+    "color": "#C0BFBB",
+    "state": "prod"
+  }
+]
