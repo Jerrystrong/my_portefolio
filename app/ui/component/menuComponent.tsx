@@ -6,6 +6,7 @@ import HomeSvg from "./homeSvg";
 import WorkSvg from "./workSvg";
 import MessageSvg from "./messageSvg";
 import AboutSvg from "./aboutSvg";
+import { useRouter } from "next/navigation";
 
 type MenuComponentProps = {
   showMenu: boolean;
@@ -39,6 +40,7 @@ const item: Variants = {
 };
 
 export const MenuComponent = ({ showMenu, toggleMenu }: MenuComponentProps) => {
+  const router=useRouter()
   useEffect(() => {
     if (!showMenu) return;
 
@@ -95,6 +97,10 @@ export const MenuComponent = ({ showMenu, toggleMenu }: MenuComponentProps) => {
                       whileHover={{ scale: 0.95, color:'#ffffff' }}
                       whileTap={{ scale: 0.95, color:'#ffffff' }}
                       transition={{ duration: 0.3, ease: "easeInOut", delay:0.15 }}
+                      onClick={()=> {
+                        toggleMenu()
+                        router.push(`/#${link.link}`, {scroll: true})
+                      }}
                     >
                         <span className="font-Galgo text-[clamp(2.5rem,11vw,7rem)] leading-none">{link.name}</span>
                         {link.link==='home'?<HomeSvg color={`#ffffff`} />:link.link==='work'?<WorkSvg color={`#ffffff`}/>:link.link==='contact'?<MessageSvg color={`#ffffff`}/>:<AboutSvg/>}

@@ -452,7 +452,7 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
   }
 
   .project-image {
-      width: 60%;
+      width: 90%;
       aspect-ratio: 3 / 4;
       height: 200px;
   }
@@ -467,7 +467,7 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
 
   @media (max-width: 600px) {
       .scroll-horizontal {
-          --card-width: 260px;
+          --card-width: 300px;
       }
 
       .gallery {
@@ -644,9 +644,9 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
 
   @media (max-width: 767px) {
       .project-card-stack {
-          width: 95%;
+          width: 100%;
           max-width: 360px;
-          height: min(68svh, 560px);
+          height: min(68svh, 400px);
           min-height: 300px;
       }
   }

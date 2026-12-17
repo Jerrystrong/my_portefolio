@@ -36,12 +36,12 @@ const FaqSection = () => {
         }
     }
     return (
-        <div className='w-full h-svh md:px-[5%] pt-[50px] relative overflow-hidden'>
+        <div className='w-full h-[110svh] md:px-[5%] pt-[50px] relative overflow-hidden'>
             <div className='faq-header'>
                 <h2 className='font-Galgo sm:text-9xl md:tracking-[21px] text-7xl tracking-[14px] text-right z-50'>Most asked questions</h2>
             </div>
             {/* faq body */}
-            <div className='grid grid-cols-1 grid-cols-[20%_80%] gap-6'>
+            <div className='grid grid-cols-1 md:grid-cols-[20%_80%] gap-6'>
                 <div className='sm:block hidden'>
                     <RobotSvg width={250} height={200} className='lg:relative md:absolute md:top-20 md:-left-30 lg:top-0 lg:-left-0'/>
                 </div>
@@ -101,7 +101,7 @@ const FaqSection = () => {
                     </div>
                     <div className='askJey flex flex-col items-end md:mt-0 mt-4'>
                         {/* chat section */}
-                        <div className='chat-messages lg:h-[150px] h-[200px] block md:w-[400px] w-[300px] overflow-y-auto' role='log' aria-live='polite' aria-label='Conversation avec l’assistant'>
+                        <div className='chat-messages lg:h-[150px] h-[200px] block  md:w-[400px] w-[98%] overflow-y-auto' role='log' aria-live='polite' aria-label='Conversation avec l’assistant'>
                             <div className='flex flex-col gap-2 p-2'>
                                 {chatHistory.map((chat, index) => (
                                     <p key={`${chat.from}-${index}`} className={`max-w-[90%] rounded-xl px-3 py-2 text-sm ${chat.from === 'user' ? 'self-end bg-primary text-white' : 'self-start bg-white text-foreground'}`}>
@@ -112,7 +112,7 @@ const FaqSection = () => {
                             </div>
                         </div>
                         <div className=''>
-                            <div className='input-chat bg-[#C0BFBB]/30 md:w-[400px] w-[300px] h-[50px] py-2 px-3 rounded-xl'>
+                            <div className='input-chat bg-[#C0BFBB]/30 md:w-[400px] w-[98%] h-[50px] py-2 px-3 rounded-xl'>
                                 <input type="text" name="chat" id="chat" value={message} disabled={isLoading} className='w-full font-offBit placeholder:font-offBit text-lg text-foreground placeholder:text-foreground focus:outline-0 focus:border-0 border-0' placeholder='write your question' onChange={(e)=>setMessage(e.currentTarget.value)} onKeyDown={(event)=>{if(event.key==='Enter'){event.preventDefault(); void sendChat()}}} />
                             </div>
                             {errorMessage && (<small className='text-red-700 text-sm'>{errorMessage}</small>)}

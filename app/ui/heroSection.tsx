@@ -10,9 +10,10 @@ import { frame, motion, useSpring, useMotionValueEvent } from "motion/react"
 import { RefObject, useEffect, useRef } from "react"
 import { ScrambleText } from './component/scrambleText';
 import { Mouse } from '@boxicons/react';
+import { useRouter } from 'next/navigation';
 const spring = { damping: 3, stiffness: 50, restDelta: 0.001 }
 const HeroSection = () => {
-
+        const router= useRouter()
         function useFollowPointer(ref: RefObject<HTMLElement | null>) {
             const x = useSpring(0, { stiffness: 200, damping: 20 })
             const y = useSpring(0, { stiffness: 200, damping: 20 })
@@ -95,7 +96,7 @@ const HeroSection = () => {
                                     intuitive interfaces and 
                                     seamless user experiences.
                                 </p>
-                                <button className='bg-light text-foreground w-[100px] py-1 rounded-[12px] font-Galgo cursor-pointer' style={{letterSpacing:2}}>Let&apos;s talk</button>
+                                <button className='bg-light text-foreground w-[100px] py-1 rounded-[12px] font-Galgo cursor-pointer hover:scale-95 transition-all duration-300' style={{letterSpacing:2}} onClick={()=>router.push('/#contact')}>Let&apos;s talk</button>
                             </div>
                         </div>
                         <TextureFilter/>
@@ -141,7 +142,7 @@ const HeroSection = () => {
                                         intuitive interfaces and 
                                         seamless user experiences.
                                     </p>
-                                    <button className='bg-black text-white w-[150px] py-1 rounded-[12px] font-Galgo cursor-pointer text-2xl' style={{letterSpacing:4    }}>Let&apos;s talk</button>
+                                    <button className='bg-black text-white w-[150px] py-1 rounded-[12px] font-Galgo cursor-pointer text-2xl' style={{letterSpacing:4}} onClick={()=>router.push('/#contact')}>Let&apos;s talk</button>
                                 </div>
                             </div>
                         </div>

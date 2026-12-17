@@ -38,11 +38,11 @@ const ProjectPageContent = async ({ params }: ProjectPageProps) => {
             </div>
             {/* description */}
             <div className="md:w-[500px] w-[95%]">
-                <h3 className="font-bold text-5xl font-Galgo tracking-[1px]">Project description</h3>
+                <p className="font-light text-5xl font-Galgo tracking-[1px]">Project description</p>
                 <p className="mt-5">{currentProject.description}</p>
             </div>
             <div className="md:w-[500px] w-[95%]">
-                <h3 className="font-bold text-5xl font-Galgo tracking-[1px]">Stacks</h3>
+                <p className="font-light text-5xl font-Galgo tracking-[1px]">Stacks</p>
                 <p className="mt-5">{currentProject.stack.join(', ')}</p>
             </div>
             <div className=" md:w-[500px] w-[95%] pb-3">
