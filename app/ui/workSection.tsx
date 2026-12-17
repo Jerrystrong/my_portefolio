@@ -6,6 +6,8 @@ import TwoSection from './component/twoSection';
 import { getProject } from '../hook/getProject';
 import LoadingImage from './component/loadingImage';
 import UpSvg from './component/upSvg';
+import { useRouter } from 'next/navigation';
+
 
 
 const WorkSection = () => {
@@ -33,8 +35,12 @@ const WorkSection = () => {
     }, [])
 
     const x = useTransform(scrollYProgress, (p) => -p * distance)
+    const router=useRouter()
+    const routeTo=(id:string, isScroll:boolean=false)=>{
+        router.push(`/project/${id}`, { scroll: isScroll })
+    }
     return (
-        <div className='min-h-svh w-full min-w-0 work-container px-4 md:px-[5%] lg:pt-[50px] mx-0 lg:mt-[50px] mt-3 pt-5'>
+        <div className='min-h-svh w-full min-w-0 work-container px-4 md:px-[5%] lg:pt-[50px] mx-0 lg:mt-[50px] mt-3 pt-5' id='work'>
             <motion.h2
             id="work-title"
             className="about-label md:text-5xl text-2xl -translate-y-5"
@@ -81,7 +87,7 @@ const WorkSection = () => {
                         <div className="sticky-wrapper">
                             <motion.div ref={galleryRef} className="gallery" style={{ x }}>
                                 {projects.map((project,index)=>(
-                                    <figure key={index} className="card relative cursor-pointer" >
+                                    <figure key={index} className="card relative cursor-pointer" onClick={()=>{routeTo(project.project_name)}}>
                                         
                                         <LoadingImage
                                             src={project.image}

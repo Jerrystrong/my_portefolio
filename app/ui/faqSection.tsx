@@ -2,9 +2,39 @@
 import React, { useState } from 'react';
 import RobotSvg from './component/robotSvg';
 import { ChevronDown } from '@boxicons/react';
+import InlineChat from '../inlineChat';
 
 const FaqSection = () => {
     const [openedFaq, setOpenedFaq]=useState(0)
+    const [message, setMessage]=useState('')
+    const [errorMessage, setErrorMessage]=useState('')
+    const [isLoading, setIsLoading]=useState(false)
+    const [chatHistory, setChatHistory] = useState<{ from: 'user' | 'assistant'; text: string }[]>([])
+    const sendChat=async()=>{
+        const question = message.trim()
+        if(!question) {
+            setErrorMessage('Aucun message saisie')
+            setTimeout(()=>{
+                setErrorMessage('')
+            },1000)
+            return
+        }
+        try{
+            setIsLoading(true)
+            setErrorMessage('')
+            const answer = await InlineChat({message: question})
+            setChatHistory((history) => [
+                ...history,
+                { from: 'user', text: question },
+                { from: 'assistant', text: answer },
+            ])
+            setMessage('')
+        } catch(error){
+            setErrorMessage(error instanceof Error ? error.message : 'Le chat est temporairement indisponible.')
+        }finally{
+            setIsLoading(false)
+        }
+    }
     return (
         <div className='w-full h-svh md:px-[5%] pt-[50px] relative overflow-hidden'>
             <div className='faq-header'>
@@ -69,17 +99,28 @@ const FaqSection = () => {
                             </div>
                         </div>
                     </div>
-                    <div className='askJey flex flex-col items-end'>
+                    <div className='askJey flex flex-col items-end md:mt-0 mt-4'>
                         {/* chat section */}
-                        <div className='chat-messages lg:h-[150px] h-[100px] block  md:w-[400px] w-[300px] overflow-y-scroll'>
-                            
+                        <div className='chat-messages lg:h-[150px] h-[200px] block md:w-[400px] w-[300px] overflow-y-auto' role='log' aria-live='polite' aria-label='Conversation avec l’assistant'>
+                            <div className='flex flex-col gap-2 p-2'>
+                                {chatHistory.map((chat, index) => (
+                                    <p key={`${chat.from}-${index}`} className={`max-w-[90%] rounded-xl px-3 py-2 text-sm ${chat.from === 'user' ? 'self-end bg-primary text-white' : 'self-start bg-white text-foreground'}`}>
+                                        {chat.text}
+                                    </p>
+                                ))}
+                                {isLoading && <p className='self-start text-sm text-foreground/60'>Je prépare une réponse…</p>}
+                            </div>
                         </div>
                         <div className=''>
                             <div className='input-chat bg-[#C0BFBB]/30 md:w-[400px] w-[300px] h-[50px] py-2 px-3 rounded-xl'>
-                                <input type="text" name="chat" id="chat" className='w-full font-offBit placeholder:font-offBit text-lg text-foreground placeholder:text-foreground focus:outline-0 focus:border-0 border-0' placeholder='write your question' />
+                                <input type="text" name="chat" id="chat" value={message} disabled={isLoading} className='w-full font-offBit placeholder:font-offBit text-lg text-foreground placeholder:text-foreground focus:outline-0 focus:border-0 border-0' placeholder='write your question' onChange={(e)=>setMessage(e.currentTarget.value)} onKeyDown={(event)=>{if(event.key==='Enter'){event.preventDefault(); void sendChat()}}} />
                             </div>
+                            {errorMessage && (<small className='text-red-700 text-sm'>{errorMessage}</small>)}
                             <div className='flex justify-end'>
-                                <button className='px-6 py-2 rounded-xl bg-foreground text-white mt-3'>Envoyez</button>
+                                <button type='button' disabled={isLoading} className='px-6 py-2 rounded-xl bg-foreground text-white mt-3 disabled:opacity-60' onClick={()=> void sendChat()}>
+                                    {isLoading?<div className='block border border-amber-50 rounded-full border-t-transparent w-4 h-4 animate-spin'/>:'Envoyez'}
+                                    
+                                </button>
                             </div>
                         </div>
                     </div>

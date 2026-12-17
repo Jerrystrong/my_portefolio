@@ -2,6 +2,7 @@
 [
   {
     "name": "Vilo",
+    "project_name":"vilo",
     "description": "Vilo is a mobile application designed to help users discover local experiences by exploring nearby establishments such as restaurants, bars, hotels, cafés, and other places of interest. Its goal is to encourage people to enjoy real-world experiences while making local services more accessible, including the ability to bring selected services directly to their doorstep.",
     "stack": [
       "React Native",
@@ -12,10 +13,12 @@
     ],
     "image": "/images/vilo.png",
     "color": "#C0BFBB",
-    "state": "dev"
+    "state": "dev",
+    "views": ["/images/vilo_0.jpeg","/images/vilo_1.jpeg","/images/vilo_2.jpeg","/images/vilo_3.jpeg","/images/vilo_4.jpeg","/images/vilo_5.jpeg","/images/vilo_6.jpeg","/images/vilo_7.jpeg"]
   },
   {
     "name": "My Portfolio",
+    "project_name":"my_portfolio",
     "description": "A personal portfolio showcasing my projects, technical skills, and experience as a software engineer. Designed with a focus on modern interfaces, smooth animations, and an intuitive user experience.",
     "stack": [
       "React",
@@ -26,10 +29,12 @@
     ],
     "image": "/images/portfolio.png",
     "color": "#C0BFBB",
-    "state": "prod"
+    "state": "prod",
+    "views": ["/images/port_1.png","/images/port_2.png","/images/port_3.png","/images/port_4.png","/images/port_5.png","/images/port_6.png","/images/port_7.png"]
   },
   {
     "name": "Zestock",
+    "project_name":"zestock",
     "description": "A personal portfolio showcasing my projects, technical skills, and experience as a software engineer. Designed with a focus on modern interfaces, smooth animations, and an intuitive user experience.",
     "stack": [
       "Vue",
@@ -40,6 +45,7 @@
     ],
     "image": "/images/zestockapp.png",
     "color": "#C0BFBB",
-    "state": "prod"
+    "state": "prod",
+    "views": []
   }
 ]

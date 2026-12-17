@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import LoadingImage from './component/loadingImage';
 import { FormEvent, useState } from 'react';
+import CloseBtn from './component/closeBtn';
 
 const ContactSection = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -35,12 +36,12 @@ const ContactSection = () => {
             </p>
           )}
         </form>
-        <motion.div className='absolute md:bottom-12 md:right-10 right-5 bottom-15 rotate-12 cursor-pointer' whileInView={{opacity:[0, 1, 1, 0], translateY:[21, 0, 0, 0], rotate:[-0, -12, -12, -15]}} transition={{ease:'easeOut', duration:5, delay:0.3, times:[0, 0.25, 1.5, 5]}} initial={{opacity:0, translateY:21}}>
+        <motion.div className='absolute md:bottom-12 md:right-10 right-5 bottom-15 rotate-12 cursor-pointer md:block hidden' whileInView={{opacity:[0, 1, 1, 0], translateY:[21, 0, 0, 0], rotate:[-0, -12, -12, -15]}} transition={{ease:'easeOut', duration:5, delay:0.3, times:[0, 0.25, 1.5, 5]}} initial={{opacity:0, translateY:21}}>
           <LoadingImage
             src='/images/stick_happy.png'
             alt='Sticker de Jeremie'
             sizes='100px'
-            className='size-[100px]'
+            className='size-[100px] rounded-xl'
           />
         </motion.div>
       </div>

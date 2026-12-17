@@ -42,6 +42,7 @@ const LoadingImage = ({
         <Image
           src={src}
           alt={alt}
+          draggable={false}
           {...(width && height ? { width, height } : { fill: true })}
           sizes={sizes}
           {...(preload ? { preload: true as const } : { loading })}
