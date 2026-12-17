@@ -4,6 +4,7 @@ import Image from "next/image";
 import NavigationComponent from './component/navigation';
 import { TextureFilter } from './textuteFilter';
 import RobotSvg from './component/robotSvg';
+import LoadingImage from './component/loadingImage';
 import { frame, motion, useSpring, useMotionValueEvent } from "motion/react"
 
 import { RefObject, useEffect, useRef } from "react"
@@ -17,20 +18,35 @@ const HeroSection = () => {
             const y = useSpring(0, { stiffness: 200, damping: 20 })
 
            useEffect(() => {
-                const onMove = ({ clientX, clientY }: PointerEvent) => {
+                const desktopPointer = window.matchMedia("(min-width: 1024px) and (pointer: fine)")
+
+                const resetPosition = () => {
+                    x.set(0)
+                    y.set(0)
+                }
+
+                const onMove = ({ clientX, clientY, pointerType }: PointerEvent) => {
+                    // Ignore touch and pen events so scrolling on mobile cannot drag the robot.
+                    if (!desktopPointer.matches || pointerType !== "mouse") return
+
                     const el = ref.current
                     if (!el) return
                     const r = el.getBoundingClientRect()
-                    if(clientX>950) {
-                        x.set(0)
-                        y.set(0)
-                        return
-                    }
                     x.set(clientX - (r.left + r.width / 2)-100)
                     y.set(clientY - (r.top + r.height / 2)+0)
                 }
+
+                const onPointerCapabilityChange = () => {
+                    if (!desktopPointer.matches) resetPosition()
+                }
+
                 window.addEventListener("pointermove", onMove, { passive: true })
-                return () => window.removeEventListener("pointermove", onMove)
+                desktopPointer.addEventListener("change", onPointerCapabilityChange)
+
+                return () => {
+                    window.removeEventListener("pointermove", onMove)
+                    desktopPointer.removeEventListener("change", onPointerCapabilityChange)
+                }
                 }, [ref, x, y])
 
             return { x, y }
@@ -45,7 +61,7 @@ const HeroSection = () => {
             "[ExpressJS]", "[AdonisJS]", "[FastAPI]", "[Django]",
         ];
         return (
-        <div className="min-w-full bg-light h-[100dvh]">
+        <div className="min-w-full bg-light lg:h-[100dvh] h-full">
             <NavigationComponent/>
             <div className='mt-5'>
                 {/* text mobile*/}
@@ -85,7 +101,14 @@ const HeroSection = () => {
                         <TextureFilter/>
                         {/* desktop image */}
                         <div className='z-40 relative textured cursor-pointer lg:block hidden'>
-                            <Image src="/images/jey.jpeg" alt="Hero Image" width={500} height={500}/>
+                            <LoadingImage
+                                src="/images/jey.jpeg"
+                                alt="Jeremie Kimpioka"
+                                width={500}
+                                height={500}
+                                sizes="500px"
+                                className="hero-image-frame-desktop"
+                            />
                         </div>
                         {/* textured rect */}
                         <div className='absolute lg:w-[500px] w-[95%] lg:h-[350px] h-[200px]  mx-auto block bg-secondary -left-3 -top-3 z-10 textured'></div>
@@ -93,7 +116,14 @@ const HeroSection = () => {
                         <div>
                             {/* mobile image */}
                             <div className='z-40 relative textured cursor-pointer lg:hidden flex items-center justify-center'>
-                                <img src="/images/jey.jpeg" alt="Hero Image" className='w-[95%] h-full' />
+                                <LoadingImage
+                                    src="/images/jey.jpeg"
+                                    alt="Jeremie Kimpioka"
+                                    width={864}
+                                    height={597}
+                                    sizes="95vw"
+                                    className="hero-image-frame-mobile"
+                                />
                             </div>
                             {/* mobile text intro responsive */}
                             <div className='lg:hidden relative z-50 flex flex-col -translate-y-21 p-3'>

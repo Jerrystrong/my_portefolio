@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import Image from 'next/image';
+import LoadingImage from './component/loadingImage';
 import { FormEvent, useState } from 'react';
 
 const ContactSection = () => {
@@ -36,7 +36,12 @@ const ContactSection = () => {
           )}
         </form>
         <motion.div className='absolute md:bottom-12 md:right-10 right-5 bottom-15 rotate-12 cursor-pointer' whileInView={{opacity:[0, 1, 1, 0], translateY:[21, 0, 0, 0], rotate:[-0, -12, -12, -15]}} transition={{ease:'easeOut', duration:5, delay:0.3, times:[0, 0.25, 1.5, 5]}} initial={{opacity:0, translateY:21}}>
-          <Image src='/Images/stick_happy.png' alt='sticker_jey' width={100} height={100} />
+          <LoadingImage
+            src='/images/stick_happy.png'
+            alt='Sticker de Jeremie'
+            sizes='100px'
+            className='size-[100px]'
+          />
         </motion.div>
       </div>
     </section>

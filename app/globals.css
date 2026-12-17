@@ -218,7 +218,7 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
 }
 @media (max-width: 700px) {
   .stack-columns li {
-    font-size: 18px;
+    font-size: 21px;
   }
   .stack-columns li::before {
     width: 12px;
@@ -406,11 +406,58 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
       margin: 0;
   }
 
-  .card img {
+  .loading-image {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      isolation: isolate;
+      background: #eeeae3;
+  }
+
+  .loading-image-content {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 350ms ease;
+  }
+
+  .loading-image-content.is-loaded {
+      opacity: 1;
+  }
+
+  .loading-image-skeleton {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, #eeeae3 25%, #f8f6f2 45%, #eeeae3 65%);
+      background-size: 220% 100%;
+      animation: image-shimmer 1.6s ease-in-out infinite;
+  }
+
+  .loading-image-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      color: #6b6259;
+      background: #eeeae3;
+      font-size: 0.875rem;
+      text-align: center;
+  }
+
+  @keyframes image-shimmer {
+      from { background-position: 100% 0; }
+      to { background-position: -100% 0; }
+  }
+
+  .project-image {
       width: 60%;
       aspect-ratio: 3 / 4;
-      object-fit: cover;
       height: 200px;
+  }
+
+  .project-image .loading-image-content {
+      object-fit: cover;
   }
 
    figcaption {
@@ -429,8 +476,76 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
       .card {
         flex-direction: column;
       }
-      .card img{
+      .project-image {
         width: 100%;
+      }
+  }
+
+  @media (max-width: 767px) {
+      .scroll-horizontal {
+          width: 100%;
+          max-width: 100%;
+          --card-width: min(78vw, 320px);
+          overflow-x: clip;
+          padding: 1.5rem 1rem 3rem;
+      }
+
+      .scroll-container {
+          width: 100%;
+          height: 220vh;
+      }
+
+      .sticky-wrapper {
+          position: sticky;
+          top: 0;
+          width: 100%;
+          height: 100svh;
+          margin: 0;
+          overflow: clip;
+      }
+
+      .gallery {
+          width: max-content;
+          gap: 1rem;
+      }
+
+      .card {
+          flex-direction: column;
+          width: var(--card-width);
+          align-items: stretch;
+          justify-content: flex-start;
+      }
+
+      .project-image {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16 / 10;
+      }
+  }
+
+  .hero-image-frame-desktop {
+      width: 500px;
+      aspect-ratio: 864 / 597;
+  }
+
+  .hero-image-frame-desktop .loading-image-content,
+  .hero-image-frame-mobile .loading-image-content {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+  }
+
+  .hero-image-frame-mobile {
+      width: 95%;
+      aspect-ratio: 864 / 597;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      .loading-image-skeleton {
+          animation: none;
+      }
+      .loading-image-content {
+          transition: none;
       }
   }
 
@@ -447,6 +562,13 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
           height: auto;
           overflow-x: auto;
           padding: 50px 0;
+      }
+  }
+
+  @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+      .sticky-wrapper {
+          overflow-x: visible;
+          padding: 0;
       }
   }
 

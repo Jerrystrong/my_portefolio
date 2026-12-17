@@ -4,7 +4,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import OneSvg from './component/oneSvg';
 import TwoSection from './component/twoSection';
 import { getProject } from '../hook/getProject';
-import Image from 'next/image';
+import LoadingImage from './component/loadingImage';
 import UpSvg from './component/upSvg';
 
 
@@ -21,8 +21,11 @@ const WorkSection = () => {
     // Move from the first portrait centred to the last one centred
     useLayoutEffect(() => {
         const measure = () => {
-        const last = galleryRef.current?.lastElementChild as HTMLElement | null
-        if (last) setDistance(last.offsetLeft)
+            const gallery = galleryRef.current
+            const viewport = gallery?.parentElement
+            if (gallery && viewport) {
+                setDistance(Math.max(0, gallery.scrollWidth - viewport.clientWidth))
+            }
         }
         measure()
         window.addEventListener("resize", measure)
@@ -31,7 +34,7 @@ const WorkSection = () => {
 
     const x = useTransform(scrollYProgress, (p) => -p * distance)
     return (
-        <div className='min-h-svh min-w-full work-container md:px-[5%] lg:pt-[50px] mx-3 lg:mt-[50px] mt-3 pt-5'>
+        <div className='min-h-svh w-full min-w-0 work-container px-4 md:px-[5%] lg:pt-[50px] mx-0 lg:mt-[50px] mt-3 pt-5'>
             <motion.h2
             id="work-title"
             className="about-label md:text-5xl text-2xl -translate-y-5"
@@ -71,7 +74,7 @@ const WorkSection = () => {
                         <TwoSection/>
                         <h2 className='font-offBit-bold text-3xl'>Work</h2>
                     </div>
-                    <h3 className='font-Galgo md:text-9xl text-8xl md:tracking-[21px] tracking-[18px] md:absolute relative md:top-9 md:left-5 top-0 left-0 md:mt-0 mt-3'>Featured Projects</h3>
+                    <h3 className='font-Galgo text-[clamp(2.75rem,13vw,6rem)] leading-[0.9] tracking-[0.1em] md:text-9xl md:tracking-[21px] md:absolute relative md:top-9 md:left-5 top-0 left-0 md:mt-0 mt-3'>Featured Projects</h3>
                 </div>
                 <div className="scroll-horizontal">
                     <div ref={containerRef} className="scroll-container">
@@ -80,12 +83,13 @@ const WorkSection = () => {
                                 {projects.map((project,index)=>(
                                     <figure key={index} className="card relative cursor-pointer" >
                                         
-                                        <img
-                                        src={project.image}
-                                        sizes="160px"
-                                        alt={project.name}
-                                        className='border-2 rounded-md'
-                                        style={{borderColor:`${project.color}`}}
+                                        <LoadingImage
+                                            src={project.image}
+                                            alt={`Aperçu du projet ${project.name}`}
+                                            sizes="(max-width: 767px) 78vw, 300px"
+                                            loading={index === 0 ? 'eager' : 'lazy'}
+                                            className='project-image border-2 rounded-md'
+                                            style={{borderColor: project.color}}
                                         />
                                         <div className='md:p-0 p-1'>
                                             <figcaption className='font-offBit-bold md:text-3xl text-2xl'>{project.name}</figcaption>
