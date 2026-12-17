@@ -2,8 +2,21 @@ import { getSingleProject } from "@/app/hook/getProject";
 import ProjectCardStack from "@/app/ui/component/projectCardStack";
 import { Figma, Github } from "@boxicons/react";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
-const GetSimpleProject=async ({params}:{params: Promise<{id:string}>})=>{
+type ProjectPageProps = {
+    params: Promise<{ id: string }>;
+};
+
+const ProjectPageLoading = () => (
+    <main className="flex min-h-svh w-full flex-col items-center justify-center gap-8 p-6" aria-busy="true" aria-label="Chargement du projet">
+        <div className="h-12 w-48 animate-pulse rounded-lg bg-foreground/10" />
+        <div className="h-[min(68svh,560px)] min-h-[360px] w-[90%] max-w-[420px] animate-pulse rounded-3xl bg-foreground/10" />
+        <div className="h-20 w-[min(90%,500px)] animate-pulse rounded-lg bg-foreground/10" />
+    </main>
+);
+
+const ProjectPageContent = async ({ params }: ProjectPageProps) => {
     const {id}= await params
     const currentProject = getSingleProject(id)
     if (!currentProject) notFound()
@@ -42,5 +55,11 @@ const GetSimpleProject=async ({params}:{params: Promise<{id:string}>})=>{
         </div>
     )
 }
+
+const GetSimpleProject = ({ params }: ProjectPageProps) => (
+    <Suspense fallback={<ProjectPageLoading />}>
+        <ProjectPageContent params={params} />
+    </Suspense>
+);
 
 export default GetSimpleProject;
