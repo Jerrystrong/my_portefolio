@@ -350,6 +350,7 @@ html, body { scrollbar-width: none; -ms-overflow-style: none; }
 
 .contact-form button:hover { background: var(--primary); transform: translateY(-2px); }
 .contact-feedback { margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+.contact-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 .contact-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 600px) {

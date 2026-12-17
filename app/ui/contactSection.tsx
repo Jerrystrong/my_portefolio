@@ -2,15 +2,48 @@
 
 import { motion } from 'motion/react';
 import LoadingImage from './component/loadingImage';
-import { FormEvent, useState } from 'react';
-import CloseBtn from './component/closeBtn';
+import { useState, type FormEvent } from 'react';
 
 const ContactSection = () => {
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<{ message: string; success: boolean } | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setIsSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
+          website: formData.get('website'),
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'L’envoi a échoué. Réessaie dans quelques instants.');
+      }
+
+      form.reset();
+      setFeedback({ message: 'Message envoyé. Merci pour ton message !', success: true });
+    } catch (error) {
+      setFeedback({
+        message: error instanceof Error ? error.message : 'Une erreur est survenue pendant l’envoi.',
+        success: false,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -29,10 +62,17 @@ const ContactSection = () => {
           <label className="contact-sr-only" htmlFor="contact-message">Votre message</label>
           <textarea id="contact-message" name="message" placeholder="Ecrivez votre message" rows={5} required />
 
-          <button type="submit">Envoyez</button>
-          {submitted && (
-            <p className="contact-feedback" role="status">
-              Le formulaire est prêt. L&apos;envoi des messages sera activé dès qu&apos;un service de contact sera configuré.
+          <label className="contact-honeypot" aria-hidden="true">
+            Website
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </label>
+
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Envoi…' : 'Envoyez'}
+          </button>
+          {feedback && (
+            <p className="contact-feedback" role="status" aria-live="polite" data-success={feedback.success}>
+              {feedback.message}
             </p>
           )}
         </form>
