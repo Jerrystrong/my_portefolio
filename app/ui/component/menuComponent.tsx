@@ -7,6 +7,7 @@ import WorkSvg from "./workSvg";
 import MessageSvg from "./messageSvg";
 import AboutSvg from "./aboutSvg";
 import { useRouter } from "next/navigation";
+import { Github, Linkedin, TwitterX } from "@boxicons/react";
 
 type MenuComponentProps = {
   showMenu: boolean;
@@ -106,6 +107,17 @@ export const MenuComponent = ({ showMenu, toggleMenu }: MenuComponentProps) => {
                         {link.link==='home'?<HomeSvg color={`#ffffff`} />:link.link==='work'?<WorkSvg color={`#ffffff`}/>:link.link==='contact'?<MessageSvg color={`#ffffff`}/>:<AboutSvg/>}
                     </motion.div>))
                 }
+            </div>
+          <div className='flex items-center gap-6'>
+                <a href="https://github.com/Jerrystrong" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className='text-white/60 hover:text-white transition-colors duration-300'>
+                    <Github />
+                </a>
+                <a href="https://www.linkedin.com/in/jeremie-kimpioka-8805a025a?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className='text-white/60 hover:text-white transition-colors duration-300'>
+                    <Linkedin />
+                </a>
+                <a href="https://x.com/jeremiekimpioka?s=11" target="_blank" rel="noopener noreferrer" aria-label="X" className='text-white/60 hover:text-white transition-colors duration-300'>
+                    <TwitterX />
+                </a>
             </div>
         </motion.div>
       )}

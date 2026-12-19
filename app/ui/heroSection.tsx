@@ -4,14 +4,13 @@ import Image from "next/image";
 import NavigationComponent from './component/navigation';
 import { TextureFilter } from './textuteFilter';
 import RobotSvg from './component/robotSvg';
-import LoadingImage from './component/loadingImage';
-import { frame, motion, useSpring, useMotionValueEvent } from "motion/react"
+import ImageTextureReveal from './component/imageTextureReveal';
+import { useSpring } from "motion/react"
 
 import { RefObject, useEffect, useRef } from "react"
 import { ScrambleText } from './component/scrambleText';
 import { Mouse } from '@boxicons/react';
 import { useRouter } from 'next/navigation';
-const spring = { damping: 3, stiffness: 50, restDelta: 0.001 }
 const HeroSection = () => {
         const router= useRouter()
         function useFollowPointer(ref: RefObject<HTMLElement | null>) {
@@ -54,9 +53,6 @@ const HeroSection = () => {
         }
         const ref = useRef<HTMLDivElement | null>(null)
         const { x, y } = useFollowPointer(ref)
-        // useMotionValueEvent(x, "change", (latest) => {
-        // console.log("x:", latest)
-        // })
         const STACK = [
             "[TypeScript]", "[JavaScript]", "[Python]", "[PHP]",
             "[ExpressJS]", "[AdonisJS]", "[FastAPI]", "[Django]",
@@ -101,8 +97,8 @@ const HeroSection = () => {
                         </div>
                         <TextureFilter/>
                         {/* desktop image */}
-                        <div className='z-40 relative textured cursor-pointer lg:block hidden'>
-                            <LoadingImage
+                        <div className='z-40 relative cursor-pointer lg:block hidden'>
+                            <ImageTextureReveal
                                 src="/images/jey.jpeg"
                                 alt="Jeremie Kimpioka"
                                 width={500}
@@ -116,8 +112,8 @@ const HeroSection = () => {
                         {/* mobile header */}
                         <div>
                             {/* mobile image */}
-                            <div className='z-40 relative textured cursor-pointer lg:hidden flex items-center justify-center'>
-                                <LoadingImage
+                            <div className='z-40 relative cursor-pointer lg:hidden flex items-center justify-center'>
+                                <ImageTextureReveal
                                     src="/images/jey.jpeg"
                                     alt="Jeremie Kimpioka"
                                     width={864}
