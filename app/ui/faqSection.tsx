@@ -1,7 +1,7 @@
 'use client'
 import React, { useState } from 'react';
 import RobotSvg from './component/robotSvg';
-import { ChevronDown } from '@boxicons/react';
+import { ChevronDown, MagicWand, Star } from '@boxicons/react';
 import InlineChat from '../inlineChat';
 
 const FaqSection = () => {
@@ -101,18 +101,21 @@ const FaqSection = () => {
                     </div>
                     <div className='askJey flex flex-col items-end md:mt-0 mt-4'>
                         {/* chat section */}
-                        <div className='chat-messages lg:h-[150px] h-[200px] block  md:w-[400px] w-[98%] overflow-y-auto' role='log' aria-live='polite' aria-label='Conversation avec l’assistant'>
+                        <div className='chat-messages lg:h-[150px] h-[200px] block  md:w-[400px] w-[98%] overflow-y-auto relative' role='log' aria-live='polite' aria-label='Conversation avec l’assistant'>
                             <div className='flex flex-col gap-2 p-2'>
-                                {chatHistory.map((chat, index) => (
+                                {chatHistory.length>1?chatHistory.map((chat, index) => (
                                     <p key={`${chat.from}-${index}`} className={`max-w-[90%] rounded-xl px-3 py-2 text-sm ${chat.from === 'user' ? 'self-end bg-primary text-white' : 'self-start bg-white text-foreground'}`}>
                                         {chat.text}
                                     </p>
-                                ))}
+                                )):<div className='flex flex-col justify-center items-center gap-2 mt-5 text-4xl'>
+                                    <MagicWand className='text-primary w-8 h-8'/>
+                                    <h4 className='font-offBit-bold'>Ask Jybot </h4>    
+                                </div>}
                                 {isLoading && <p className='self-start text-sm text-foreground/60'>Je prépare une réponse…</p>}
                             </div>
                         </div>
-                        <div className=''>
-                            <div className='input-chat bg-[#C0BFBB]/30 md:w-[400px] w-[98%] h-[50px] py-2 px-3 rounded-xl'>
+                        <div className='md:w-[400px] w-[98%] '>
+                            <div className='input-chat bg-[#C0BFBB]/30 h-[50px] py-2 px-3 rounded-xl'>
                                 <input type="text" name="chat" id="chat" value={message} disabled={isLoading} className='w-full font-offBit placeholder:font-offBit text-lg text-foreground placeholder:text-foreground focus:outline-0 focus:border-0 border-0' placeholder='write your question' onChange={(e)=>setMessage(e.currentTarget.value)} onKeyDown={(event)=>{if(event.key==='Enter'){event.preventDefault(); void sendChat()}}} />
                             </div>
                             {errorMessage && (<small className='text-red-700 text-sm'>{errorMessage}</small>)}

@@ -30,6 +30,10 @@
   --secondary: #dda15e;
   --light: #fefae0;
 }
+*::selection{
+  background-color: var(--secondary);
+  /* text-decoration: underline ;  */
+}
 
 @theme inline {
   --color-background: var(--background);
